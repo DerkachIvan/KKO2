@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#060709">
+  <title>ОБЛЭНЕРГО // СТАНЦИЯ «СЕВЕРНЫЙ РУБЕЖ»</title>
+  <meta name="description" content="Симулятор работы на удалённой исследовательской станции РЭС и расследования Сектора-0.">
+  <meta property="og:title" content="ОБЛЭНЕРГО // СТАНЦИЯ «СЕВЕРНЫЙ РУБЕЖ»">
+  <meta property="og:description" content="Негасимый контур // Сектор-0: обслуживание оборудования, приём радиосигналов и обход периметра.">
+  <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="topline">
+        <span>ОБЛЭНЕРГО // СТАНЦИЯ НАБЛЮДЕНИЯ СЕТЕВОГО РАЙОНА</span>
+        <span class="tag">РЕЖИМ ДЕЖУРСТВА · СЕКТОР-0</span>
+      </div>
+      <div class="headrow">
+        <div>
+          <h1 id="hudBrand" class="brand">ОБЛЭНЕРГО // СТАНЦИЯ «СЕВЕРНЫЙ РУБЕЖ»</h1>
+          <div id="hudSubtitle" class="subtitle">СИМУЛЯТОР ДЕЖУРНОГО ИНЖЕНЕРА РЭС · ПРИЁМ СИГНАЛОВ И ОБСЛУЖИВАНИЕ СЕТИ</div>
+        </div>
+        <div id="hudMeters" class="meter"></div>
+      </div>
+      <div class="toolbar tiny">
+        <span id="hudRankBadge" class="tag">[НАБЛЮДАТЕЛЬ]</span>
+        <span id="hudGridStatus" class="signal">ЛИНИЯ РЭС 50 ГЦ В НОРМЕ</span>
+        <div class="actions" style="margin-top:0">
+          <button type="button" id="humBtn">ГУЛ 50 Гц: ВЫКЛ</button>
+          <button type="button" id="resetBtn">СБРОС СМЕНЫ</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="station-layout">
+      <section id="workspaceMain" aria-label="Рабочая область станции или территории"></section>
+      <section id="sidePanel" aria-label="Журнал, задания и рюкзак"></section>
+    </main>
+
+    <footer>
+      <div class="footrow">
+        <span>ОБЛЭНЕРГО РЭС // НЕГАСИМЫЙ КОНТУР · СЕКТОР-0</span>
+        <span>СВОБОДНАЯ ВАХТА · 50.00 Гц · РАДИУС 7.2 КМ</span>
+        <button type="button" id="infinityBtn" class="infinity" title="Внешняя подпитка контура">∞</button>
+      </div>
+    </footer>
+  </div>
+
+  <div id="terminalModal" class="terminal-modal hidden" role="dialog" aria-modal="true" aria-labelledby="terminalModalTitle">
+    <div class="terminal-modal-card">
+      <div class="terminal-modal-head">
+        <h2 id="terminalModalTitle">ТЕРМИНАЛ УСТРОЙСТВА</h2>
+        <button type="button" id="closeTerminalModal">[ ЗАКРЫТЬ ТЕРМИНАЛ ]</button>
+      </div>
+      <div id="terminalModalBody"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
